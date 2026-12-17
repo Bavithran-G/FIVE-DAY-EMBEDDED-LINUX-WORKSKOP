@@ -1,0 +1,137 @@
+DAY 03 – Embedded Linux Workshop
+1. File Viewing Commands
+⦁	cat /etc/passwd – Displays user account information.
+⦁	head – Displays the beginning of a file.
+⦁	tail – Displays the end of a file.
+⦁	more – Views file content page by page.
+⦁	less – Views file content with navigation support.
+2. User Management
+Deleting Users
+userdel <username>
+Deletes user account information.
+userdel -r <username>
+Deletes the user account completely, including the home directory and mail spool.
+Creating a User
+useradd -c student -s /bin/bash -m -d /home/student -g developers student
+Options:
+⦁	-c – User comment.
+⦁	-s – Specifies login shell.
+⦁	-m – Creates home directory.
+⦁	-d – Specifies home directory.
+⦁	-g – Specifies primary group.
+3. Group Management
+Creating Groups
+groupadd admin groupadd developersRenaming Groups
+groupmod -n <new_group_name> <old_group_name>Deleting Groups
+⦁	groupdel <group_name>Only a supplementary group can be deleted independently.
+⦁	A primary group cannot be deleted while it is assigned to a user.
+4. Password Management
+Setting a Password
+passwd <username>
+Sets a password for a user.
+Deleting a Password
+passwd -d student
+Deletes the user's password.
+Checking Password Expiry
+chage -l <username>
+Displays password expiry information for a user.
+Note: First login without a password was discussed during the session.
+5. Privilege Management
+⦁	One-time privilege: Use sudo.
+⦁	Multiple or continuous administrative operations: Use the root account.
+6. Automation
+Automation is a main principle of Linux/Unix.
+Automating repetitive administrative tasks helps manage multiple users, groups and passwords efficiently.
+7. Assignment – User and Group Management
+⦁	Create 100 user accounts.
+⦁	Create groups.
+⦁	Configure passwords.
+⦁	Automate the user and group management process.
+
+Apt and dpkg
+File management :
+Highpend (-) >> file
+D >> directory
+L >> symbolic link
+C >> character device
+B >> block device
+P >> named pipe
+S >> socket file
+
+The Redirection Operators in Linux :
+Standard input  (0)     <
+Standard Output  (1)  > 
+Standard Error  (2)      2>
+
+Cat oldfie.txt > bavi.txt
+Df -h 
+Df -I
+
+Links 2 types:
+Soft link 
+Hard Link
+
+Df -h
+#Dd=disk dump
+Dd if=/dev/sda4 0f=5gbdisk.img bs=1G count=5
+
+Fdisk -l /dev/sdb
+Fdisk -l 
+Fdisk -l <filename>
+
+DISK STORAGE MANAGEMENT :
+For creating a file system (formating) : 
+         mkfs.*
+For repairing the file system:
+        fsck.*
+Cmd : mkfs.ext4 <filename> : Follow the terminal instructions
+
+Removable devices : mount in media 
+Manaual mount : mnd 
+Mount -o loop 5gbdisk.img /mnt/vdisk
+Whenever linux format a fiel system it takes 5% of storage as reservation will used by os during storage outspace issue 
+
+Tune2fs -m 0 /dev/loop0 : To Remove the reservation 
+
+Lost+found : created when a disk is created
+Unmount /mnt/vdisk 
+Lsof : ls open files 
+Blkid : BlockID
+Du : disk usage
+Du -h : In human readable format
+Du -hs  : Only size
+
+Kernel version : uname (unix name)
+
+Ps -e
+Which is the first file that runs on the OS booting ? Init under sbin /sbin/init
+
+But init is linked with systemd udnder lib(lib/systemd/systemd)
+
+Lspci
+Cal
+Lsmem
+Lscpi -v
+Lspci -vv | less
+Lsusb
+Lshw
+Lshw | less
+Dmidecode : dmi : desktop management Interface
+Lsscsi
+Hwinfo
+Smartctl -a /dev/sda
+Ps : process information
+Ps auf
+Ps aux
+ps -ef | less
+Jobs
+Vi hello.c
+Sleep 100
+Fg : Foreground
+Bg : Background
+Fg % 2/3/4
+Bg % 2/3/4
+Kill : kills single process used PID 
+Kill all : kills all the process name 
+Top
+htop

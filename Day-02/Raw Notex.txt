@@ -1,0 +1,92 @@
+DAY 02 : Linux Workshop
+
+Without execute permission user can’t get into directories
+
+Users : 3 types 
+Owner(User) , Group , Other 
+Permissions : 3 types
+Read (r-4) , Write(w-2) , Execute(x-1) =7
+Permission by character : augo : a--> all
+Permission by numeric : 777 [UGO all have 3 permissions] - No security
+Numeric is easier 
+DEFAULT VALUES :
+Files : 664
+Directory : 775
+
+File Type - 7 types
+(Highphend)--> file 
+D - directory
+l- link
+
+CMD:
+Touch : Used to create an empty file 
+Chmod : Giving permissions to file 
+Mkdir : Create new directory
+Umask (user file-creation mode mask ) : To change default permission in UGO
+              777
+Umask 0027
+             750 --> Diretory
+             640 --> File
+
+Recording your terminal 
+Asciinema rec record.cast
+Asciinema play record.cast
+
+Terminal Multiplexer : tmux
+>>tmux
+Ctrl+B then % : Vetrical terminal split
+Ctrl+B then " : Horizontal split
+
+Dmesg : Kernel buffer
+File Management :
+Cmd : ls -l /
+Explained all the directories 
+Opt : optional diretory : 3rd party apps gets in here
+Proc and sys :  virtual file system 
+Sys : stores hardware detail 
+Proc : process info
+
+Processor info : Cat /proc/cpuinfo
+Kernel based Virtual machine : Modinfo/kvm
+
+
+Software Managemet :
+Apt : Advanced Packaging Tool
+Dpkg :  Installing 3rd party packages
+
+Cd /run
+Cd /etc : For configuration
+Tree -d -L 1/2/3/ : L= level
+Sudo apt search/install/list <package>
+
+0 --> halt/poweroff
+1 ---> single user mode
+2 --> multi user mode without networking
+3 --> multi user mode with networking
+4 --> reserved
+5 --> graphical user interface
+6 --> reboot
+
+
+Server always runs in level 3 
+Linux can run without GUI
+
+PUG : Private User Group
+
+To add any new user(adduser , ueradd)
+
+Which files are affected while creating the new
+User ?
+
+/etc/passwd
+/etc/shadow
+/etc/group
+
+Every user is a member of their own group
+Su --> switch user / substitute user
+
+Sudo usermod -aG sudo <username>
+Su - <user name>
+(Highpend) = Given to initialize the environment 
+
+Useradd -c <username> -s /bin/bash -m -d /home/bit 

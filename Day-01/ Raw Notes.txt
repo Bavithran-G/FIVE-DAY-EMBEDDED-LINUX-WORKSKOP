@@ -59,6 +59,5 @@ Apt --> /etc/apt
 
 Assignments : 
 Practice what we did today
-tmrw : Hierarchy Standards 
 execute permissions : directory cannot run a program directly , 
 Powels 

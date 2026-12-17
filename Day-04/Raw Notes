@@ -1,0 +1,168 @@
+DAY -04 :
+Cups : common Unix Printing System 
+Enable only the required process to have most efficient process
+Unwanted process runs everytime which make the process slow , cut down the process and run only the required thing
+Enable only the required process that too when required 
+
+Systemd – > d = Daemon : Bcz the process are unknown performed by linux 
+
+The shift from unix to linux : init to systemd
+
+Init : Sequential processing 
+Systemd : Parallel processing 
+
+To make use of modern hardware resources 
+
+Cmd : ps -ef | less
+
+Linux runs so many things automatically , without user knowledge 
+
+Systemctl : tool to find all running services
+
+SystemV [late 70’s to early 2010] : 
+Cmd : service – > to manage service
+
+SystemD [From 2010 onwards] : 
+Cmd : ctf 
+
+Systemctl get-default : TO check runlevel in systemd
+
+SystemV                Systemd
+     0                     poweroff.target
+     1                     rescue.target
+     2                     multi-user.target
+     3                     multi-user.target
+     4                     [No name]
+     5                     graphical.target
+     6                     reboot.target
+
+Cd /etc/
+Cd rc0-5.dcd 
+In rc : s --> start : k --> kill
+
+Service managemnt : lib/systemd/system
+Systemd has unit file and make the understanding of every service easier 
+in systemv understanding service is harder
+How to start , stop , enable and diasble a service file ..
+
+Relationship b/w etc and lib :
+Cd /etc/systemd/system
+
+Original file can be anywhere but the link must be in /etc to operate during booting 
+
+IF OS NOT BOOTING  : 
+When kernel boots tell get me to the emergency shell
+
+
+Service actions :
+ Sudo systemctl start/status apache2
+
+Status
+Start
+Stop
+Restart
+Reload
+Enable
+Disable
+Is-running
+Is-acting
+
+Sudo paaword validation : 5 mins
+Systemctl list-unit-files
+Journalctlq
+
+Create a directory under opt and share to a particular group , so that they can work in a project
+File Ownership : 
+Chown --> Change ownership of user and group 
+Chgrp --> change group ownership
+
+Cmd : 
+chown new_owner:new_group file/directory_name 
+Chgrp new_grp file/directory_name
+Chmod <permission> <group_name>
+Sudo usermod -aG <grp_name> <user>
+
+Touch <file_nm>{1..11}
+
+ACL : Access Control List 
+One user can access other user
+1.	Getfacl : Get the acl info for a directory
+2.	Setfacl : Sets the acl permission for a file/directory
+Setfacl -m u:<user_nm>:<permission> <file_name>
+Ex: setfacl -m u:bavi:rw explorer.txt
+
+Soft Link and Hard Link 
+Ln : Hard Link 
+Ln -s : Soft Link
+Ls -il
+Original file to hard link , even if original file deleted , content available
+Original file to soft link , if original file deleted , content unavailable
+
+Diff file1 file2
+Diff -y file1 file 2
+
+Unix : Job Scheduling
+
+Afternoon  :
+Two types of Library : 
+1.	 shared object (.so)
+2.	Kernel object (.ko)  - /lib/modules/<kernel version>/
+
+Cd /lib32
+Which ls
+Which systemd
+ldd /usr/bin/systemd
+
+Sudo su
+Cd /boot
+Strings vmlinuz : Gives strings
+Cat vmlinuz : Gives in binary
+
+Dll : dynamic link library : Shared Object
+NDISWrapper : Open source inux Kernel Driver let you run Windows network drives
+
+Cd /lib/modules
+Uname -r : Kernel Version check
+Cd /lib/modules/ 'uname -r' / kernel /
+
+Find . -name "*.ko" | wc
+
+Lspci
+Lspci -n
+Sudo dmesg
+
+Modules.alias contains all the information of drivers
+
+LINUX KERNEL MANAGEMNET UTILITY :
+1.	Lsmod | less >> list modules
+2.	Modinfo >> Info about modules
+3.	Modprobe >>
+4.	Insmod
+5.	Rmmod
+6.	Depmod
+
+Du -hs * cd 
+cd
+Mkdir backup
+Mv modules.* backup/
+Depmod -a 5.15.0-191-generic
+
+DATA BACKUP : 
+Achieving compressing and Backup 
+1.	Tar (Tape Archieve)
+2.	Zip/unzip
+3.	Gzip/gunzip
+4.	Bzip2 / bunzip2
+5.	Xz / unxz
+6.	rsync
+
+Archieve : 
+ find -size0 -exec rm -f {} \;
+Touch notes{1..9}
+
+For i in {2..100}; do cp document1.pdf documen$i.pdf; done | xsel --clipboard
+Tar -cvf documents.tar
+
+Dd of=bigfile1.img if=/dev/sda4 bs=15G 
+Tar -cvf big.tar bigfile1.img bigfiile2.img
+Zip big.zip tar.zip

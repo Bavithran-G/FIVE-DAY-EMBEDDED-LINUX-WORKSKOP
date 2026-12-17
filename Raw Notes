@@ -1,0 +1,64 @@
+DAY 01 :
+USR = Unix System Resources
+Help = help (internal cmds)
+        = man (manual pages for most cmds)
+        = info (information pages) (hypertext)
+        = pinfo
+Linux cmds : 
+Whatis
+Which
+Whereis
+
+Echo $PATH
+
+Types of bun --> Sbin , usr , local sbin
+
+UNIX PRINCIPLE :
+Founder : KIM THOMPSON
+Make one program for one task/job
+Storing : Plain text file : Encryption possible
+
+
+cat /etc/passwd | wc
+Whoami
+Id
+Sudo cat /etc/shadow
+
+File System Hierarchy Standard :
+Echo {a..z}
+Df -h
+/ --> unified systemu
+
+GRUB = Grab Unified Boot Loader
+A single machine can have diiferent versions of kernel 
+
+Sudo bash
+>> unmkinitramfs /boot/initrd.img-5.15.0-191-generic /home/linux
+
+linux booting 
+Initrd : fake process
+Without ram disk booting linux not possible 
+
+After kernel load : initrd load : real os boot
+
+IF rename or other things bootig Os not possible 
+
+If OS not Booted :
+Boot loader : Kernel : RAM Disk --- All three required 
+
+If shell not appeared : Will see later 
+ETC : Editable text Computation
+Etc : Only text files no bianry files 
+They are configuration files
+
+Ex: 
+/etc - {Contains host specific Configuration files}
+mysql --> /etc/mysql
+Apache --> /etc/apache2
+Apt --> /etc/apt
+
+Assignments : 
+Practice what we did today
+tmrw : Hierarchy Standards 
+execute permissions : directory cannot run a program directly , 
+Powels 

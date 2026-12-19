@@ -1,0 +1,136 @@
+DAY 05 :
+Watch ls -lh big.tar.xz
+Date 
+Time : Used to monitor a process completely 
+Iotop
+Df : Disk free 
+
+Free -h
+Free -k
+Free -kh
+Free-mh
+Free -g
+
+Vmstat : virtual memory statistics
+Sudo slabtop : Kernel memory process
+
+Memory management :
+⦁	Free
+⦁	Vmstat
+⦁	Slabtop
+⦁	Swapon
+⦁	Swapoff
+
+Sudo file /swapfile
+Blkid
+How to check the file system entry :
+Cat /etc/fstab
+
+Creating a swap file : 
+Sudo su
+Dd if=/dev/sda4 of=swap1.img bs=1G count=2
+Ls -l
+File swap1.img
+Mkswap swap1.img
+Swapon <swapfile_name>
+Lsblk
+
+Swapon --show
+Sudo tune2fs -m 0 /dev/sda4
+
+Backup source : /home/linux/backup
+Backup destination : /backup/
+
+Rsync -av /home/linux/backup/ /backup/
+Du -hs *
+
+NAS : Nerwoek attached Storage (filesystem based storage)
+SAN : Storage area Network (block level storage)
+How to set the env system wide :
+/etc/environment/
+/etc/profile
+/etc/bashrc
+
+Bashrc : Whenever terminal opens 
+Profile : One time when the system loads
+
+ How to set the env user specific : 
+/home/<username>/.bash_profile 
+/home/<username>/.bashrc
+/home/<username>/.bash_logout
+
+
+JOB SCHEDULING : 
+Atd>> runat fixed time and run only once
+Batch >> run the task when the cpu Is free
+Cron >> run a task at a fixed time at regular interval
+
+Cmd : systemctl status atd
+
+At specific commands : 
+⦁	At
+⦁	Atp
+⦁	atrm
+
+
+Executing atq and scheduling jobs
+At -c  <job_no>
+Crontab -e : Job editor
+Cronteb -l : Checks for jobs
+
+SyntAX FOR CRONTAB :
+ * * * * * <command>
+⦁	1st star : Minute : 0-59
+⦁	2nd star : Hour : 0-23
+⦁	3rd Start : DAY of the Month : 1-31
+⦁	4th star : Month : 1-12
+⦁	5th star : Date of the week : 1-7
+
+Ex : 
+30 22 * * * /home/linux/bin/backup.sh 
+>> Scheduled at night 10 : 30 pm 
+00 00 * * 1/home/linux/bin/backup.sh 
+>> Backup at midnight 12 am on Sunday
+*/5 * * * * /home/linux/bin/backup.sh 
+>> Everu Five minutes
+0 6 1 * * /home/linux/bin/backup.sh 
+>> Every first day of month at 6 am 
+
+NETWOKRING : 
+Iotop
+Iostat
+Perf 
+
+Strace ls 
+Strace -p <pid>
+Strace -e trace=file ls 
+Strace -e trace=network ls
+Can trace system call 
+Traceroute ps.bitsathy.ac.in
+
+Tool : 
+NMCLI : Network manager command line nterface
+NMPUI : network manager text user interface
+
+NETWORKING :
+Cat /etc/services | less
+Network auditing
+
+Network Discovery tools :
+Netstat : network statistics
+Nmap : network mapper
+
+Nmap -sT localhost
+
+Attacker target on Remote app supporting
+
+Systemctl start ssh
+Nmap -sT localhost : Port scan 
+Systemctl stop ssh xrdp
+
+Iptables -L
+Iptables -F
+
+Nmap -sT <ip id>
+
+Kernel building 
